@@ -598,7 +598,23 @@ Fichier `flag` créé : `[contenu]`
 ![Fig. 3.9 — checksec chall5](img/3_3_checksec.png)
 
 ### Question 3.3.1 — Protections actives
-`[...]`
+
+```bash
+./checksec.sh --file chall5
+RELRO           STACK CANARY      NX            PIE             RPATH      RUNPATH      FILE
+Partial RELRO   Canary found      NX enabled    No PIE          No RPATH   No RUNPATH   chall5
+
+pwn checksec ./chall5
+[*] '/home/slb/slb_share/lab2/defenses/chall5'
+    Arch:       i386-32-little
+    RELRO:      Partial RELRO
+    Stack:      Canary found
+    NX:         NX enabled
+    PIE:        No PIE (0x8048000)
+    Stripped:   No
+```
+
+Le canary est actif.
 
 ### Question 3.3.2 — Stack frame de `secure_login`
 | Adresse | Contenu | Taille | Remarque |

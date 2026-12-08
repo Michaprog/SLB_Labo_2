@@ -1,4 +1,4 @@
-# SLB 2026 — Laboratoire 2 « exploits » — Rapport
+# SLB 2026 - Laboratoire 2 « exploits » - Rapport
 
 **Groupe :** B1  **Classe (A/B) :** B
 **Membres :** Anthony Ledda - Amine Khelfi - Mikhail Shashkov
@@ -11,32 +11,32 @@
 
 ## Table des matières
 
-- Partie 1 — Linux (entraînement, non évalué)
-- Partie 2 — Windows (entraînement, non évalué)
-- **Partie 3 — Défenses (évalué)**
+- Partie 1 - Linux (entraînement, non évalué)
+- Partie 2 - Windows (entraînement, non évalué)
+- **Partie 3 - Défenses (évalué)**
   - 3.1 chall3 (64 bits)
   - 3.2 chall4 (32 bits)
   - 3.3 chall5 (32 bits)
-- Annexes — sources
+- Annexes - sources
 
 ---
 
-# Partie 1 — Linux (non rendu)
+# Partie 1 - Linux (non rendu)
 
 ## 1.1 chall1 (32 bits)
 
-### Question 1.1.1 — Référence à `win`
+### Question 1.1.1 - Référence à `win`
 - Fonction qui référence `win` : `[...]`
 - Comment (pointeur de fonction / adresse stockée dans `[...]`) : `[...]`
 - Condition d'exécution : `[...]`
 - Fonction qui fait réellement l'appel : `[...]` (instruction `[call ...]` à `0x[...]`)
 
-![Fig. 1.1 — Ghidra, références à win](img/1_1_xrefs_win.png)
+![Fig. 1.1 - Ghidra, références à win](img/1_1_xrefs_win.png)
 
-### Question 1.1.2 — Vulnérabilité
+### Question 1.1.2 - Vulnérabilité
 `[...]`
 
-### Manipulation 1.1.1 — Adresses et positions
+### Manipulation 1.1.1 - Adresses et positions
 | Élément | Adresse / offset |
 |---|---|
 | `win` | `0x[...]` |
@@ -44,7 +44,7 @@
 | `[variable pointeur]` | `ebp-0x[...]` |
 | `[variable condition]` | `ebp-0x[...]` |
 
-### Question 1.1.3 — Stack frame
+### Question 1.1.3 - Stack frame
 | Adresse | Contenu | Valeur |
 |---|---|---|
 | `ebp+0x8` | arg1 | `[...]` |
@@ -53,10 +53,10 @@
 | `ebp-0x[...]` | `[...]` | `[...]` |
 | `ebp-0x[...]` | `[...]` | `[...]` |
 
-### Manipulation 1.1.2 — Exploitation
-![Fig. 1.2 — Arrivée dans win](img/1_1_win.png)
+### Manipulation 1.1.2 - Exploitation
+![Fig. 1.2 - Arrivée dans win](img/1_1_win.png)
 
-### Question 1.1.4 — Payload
+### Question 1.1.4 - Payload
 | # | Octets | Taille | Rôle |
 |---|---|---|---|
 | 1 | `"A" * [N]` | `[N]` | `[...]` |
@@ -66,13 +66,13 @@
 
 ## 1.2 chall2.32 et chall2.64
 
-### Question 1.2.1 — Référence à `win`, rôle, conditions
+### Question 1.2.1 - Référence à `win`, rôle, conditions
 `[...]`
 
-### Question 1.2.2 — Vulnérabilité permettant d'appeler `win`
+### Question 1.2.2 - Vulnérabilité permettant d'appeler `win`
 `[...]`
 
-### Manipulation 1.2.1 — Adresses et positions
+### Manipulation 1.2.1 - Adresses et positions
 | Élément | chall2.32 | chall2.64 |
 |---|---|---|
 | `win` | `0x[...]` | `0x[...]` |
@@ -80,7 +80,7 @@
 | `[...]` | `[...]` | `[...]` |
 | offset buffer → saved EIP/RIP | `[...]` | `[...]` |
 
-### Question 1.2.3 — Stack frame (avant `leave`, données `inChall2_001.dat`)
+### Question 1.2.3 - Stack frame (avant `leave`, données `inChall2_001.dat`)
 **chall2.32**
 
 | Adresse | Contenu | Valeur typée | Mot hex |
@@ -93,33 +93,33 @@
 |---|---|---|---|
 | `0x[...]` | `[...]` | `[...]` | `[...]` |
 
-![Fig. 1.3 — x/32wx $esp avant leave](img/1_2_frame32.png)
-![Fig. 1.4 — x/32gx $rsp avant leave](img/1_2_frame64.png)
+![Fig. 1.3 - x/32wx $esp avant leave](img/1_2_frame32.png)
+![Fig. 1.4 - x/32gx $rsp avant leave](img/1_2_frame64.png)
 
-### Manipulation 1.2.2 — ret2win
-![Fig. 1.5 — win chall2.32](img/1_2_win32.png)
-![Fig. 1.6 — win chall2.64](img/1_2_win64.png)
+### Manipulation 1.2.2 - ret2win
+![Fig. 1.5 - win chall2.32](img/1_2_win32.png)
+![Fig. 1.6 - win chall2.64](img/1_2_win64.png)
 
-### Question 1.2.4 — Payloads ret2win
+### Question 1.2.4 - Payloads ret2win
 | Binaire | # | Octets | Taille | Rôle |
 |---|---|---|---|---|
 | chall2.32 | 1 | `[...]` | `[...]` | `[...]` |
 | chall2.64 | 1 | `[...]` | `[...]` | `[...]` |
 
-### Question 1.2.5 — Flags
+### Question 1.2.5 - Flags
 - chall2.32 : `[...]`
 - chall2.64 : `[...]`
 
-### Question 1.2.6 — Vulnérabilité pour le shellcode, choix du shellcode
+### Question 1.2.6 - Vulnérabilité pour le shellcode, choix du shellcode
 - Vulnérabilité : `[...]`
 - chall2.32 → `[bash_shellcode.c | lsla_shellcode.c]`, car `[...]`
 - chall2.64 → `[...]`, car `[...]`
 
-### Manipulation 1.2.3 — Shellcode via GDB
+### Manipulation 1.2.3 - Shellcode via GDB
 ![Fig. 1.7](img/1_2_sc_gdb32.png)
 ![Fig. 1.8](img/1_2_sc_gdb64.png)
 
-### Question 1.2.7 — Payloads shellcode (GDB)
+### Question 1.2.7 - Payloads shellcode (GDB)
 | Binaire | # | Octets | Taille | Rôle |
 |---|---|---|---|---|
 | chall2.32 | 1 | NOP sled | `[...]` | `[...]` |
@@ -128,34 +128,34 @@
 | | 4 | `p32(0x[...])` | 4 | `[...]` |
 | chall2.64 | ... | `[...]` | `[...]` | `[...]` |
 
-### Question 1.2.8 — Vulnérabilité pour exploiter sans GDB
+### Question 1.2.8 - Vulnérabilité pour exploiter sans GDB
 `[...]`
 
-### Manipulation 1.2.4 — Shellcode sans GDB
+### Manipulation 1.2.4 - Shellcode sans GDB
 ![Fig. 1.9](img/1_2_sc_nogdb.png)
 
-### Question 1.2.9 — Payload sans GDB
+### Question 1.2.9 - Payload sans GDB
 | # | Octets | Taille | Rôle |
 |---|---|---|---|
 | 1 | `[...]` | `[...]` | `[...]` |
 
 ---
 
-# Partie 2 — Windows (non rendu)
+# Partie 2 - Windows (non rendu)
 
 ## 2.1 MediaCoder 0.7.5.4795
 
-### Manipulation 2.1.1 / 2.1.2 — Crash et analyse Immunity
-![Fig. 2.1 — Registres au crash](img/2_1_crash.png)
+### Manipulation 2.1.1 / 2.1.2 - Crash et analyse Immunity
+![Fig. 2.1 - Registres au crash](img/2_1_crash.png)
 
-### Question 2.1.1 — EIP et ESP
+### Question 2.1.1 - EIP et ESP
 - EIP = `0x[...]`, provient de `[...]`
 - ESP = `0x[...]`, pointe sur `[...]`, car `[...]`
 
-### Manipulation 2.1.3 — EIP = BBBB, [ESP] = CCCC
+### Manipulation 2.1.3 - EIP = BBBB, [ESP] = CCCC
 ![Fig. 2.2](img/2_1_bbbb_cccc.png)
 
-### Question 2.1.2 — Payload BBBB/CCCC
+### Question 2.1.2 - Payload BBBB/CCCC
 | # | Octets | Taille | Rôle |
 |---|---|---|---|
 | 1 | `"A" * [X]` | `[X]` | `[...]` |
@@ -163,13 +163,13 @@
 | 3 | `[...]` | `[...]` | `[...]` |
 | 4 | `"CCCC"` | 4 | `[...]` |
 
-### Manipulation 2.1.4 — calc.exe
+### Manipulation 2.1.4 - calc.exe
 ![Fig. 2.3](img/2_1_calc.png)
 
-### Question 2.1.3 — Mécanisme abusé
+### Question 2.1.3 - Mécanisme abusé
 `[...]`
 
-### Question 2.1.4 — Payload calc.exe
+### Question 2.1.4 - Payload calc.exe
 | Élément | Rôle | Valeur | Obtenue comment | Utilisée comment par le programme |
 |---|---|---|---|---|
 | Padding | `[...]` | `[...]` | `[...]` | `[...]` |
@@ -179,20 +179,20 @@
 
 ---
 
-# Partie 3 — Défenses (évaluée)
+# Partie 3 - Défenses (évaluée)
 
 ## 3.1 chall3 (64 bits, ASLR actif)
 
-### Manipulation 3.1.1 — Analyse Ghidra
-![Fig. 3.1 — Liste des fonctions chall3 vs chall2](img/3_1_functions.png)
+### Manipulation 3.1.1 - Analyse Ghidra
+![Fig. 3.1 - Liste des fonctions chall3 vs chall2](img/3_1_functions.png)
 
-### Question 3.1.1 — Nouvelles fonctions
+### Question 3.1.1 - Nouvelles fonctions
 | Fonction | Adresse | Apport fonctionnel |
 |---|---|---|
 | `[...]` | `0x[...]` | `[...]` |
 | `[...]` | `0x[...]` | `[...]` |
 
-### Question 3.1.2 — Protections
+### Question 3.1.2 - Protections
 | Protection | État | Preuve |
 |---|---|---|
 | Canary | `[actif/inactif]` | `[...]` |
@@ -207,19 +207,19 @@ Effet sur le code de la fonction vulnérable (chall2 vs chall3) :
 - Épilogue : `[...]`
 - Réordonnancement des variables locales : `[...]`
 
-![Fig. 3.2 — Disassembly comparé](img/3_1_canary_asm.png)
+![Fig. 3.2 - Disassembly comparé](img/3_1_canary_asm.png)
 
-### Question 3.1.3 — Stratégie contre ASLR + protections, outil
+### Question 3.1.3 - Stratégie contre ASLR + protections, outil
 - Fuite du canary : `[...]`
 - Fuite d'une adresse de pile : `[...]`
 - Calcul de l'adresse du buffer : `buf = [fuite] - 0x[delta]`
 - Outil : `[pwntools]`, parce que `[...]`
 
-### Manipulation 3.1.2 — Shell avec bash_shellcode64.c
-![Fig. 3.3 — Shell obtenu, ASLR actif](img/3_1_shell.png)
+### Manipulation 3.1.2 - Shell avec bash_shellcode64.c
+![Fig. 3.3 - Shell obtenu, ASLR actif](img/3_1_shell.png)
 
-### Question 3.1.4 — Payloads
-**Payload 1 — fuite**
+### Question 3.1.4 - Payloads
+**Payload 1 - fuite**
 
 | # | Octets | Taille | Rôle |
 |---|---|---|---|
@@ -227,7 +227,7 @@ Effet sur le code de la fonction vulnérable (chall2 vs chall3) :
 
 Objectif : `[...]`
 
-**Payload 2 — exploitation**
+**Payload 2 - exploitation**
 
 | # | Octets | Taille | Rôle |
 |---|---|---|---|
@@ -240,11 +240,11 @@ Objectif : `[...]`
 
 Objectif : `[...]`
 
-**Payload 3 — déclenchement (si applicable)**
+**Payload 3 - déclenchement (si applicable)**
 
 `[...]`
 
-### Question 3.1.5 — Script
+### Question 3.1.5 - Script
 Fichier : `exploit_chall3.py` (annexe A)
 
 | Lignes | Rôle |
@@ -266,7 +266,7 @@ fichier source par nos scripts (pas de shellcraft/asm). Scripts (annexe B) : `co
 (paramètres et fonctions communes), `check_offset.py`, `exploit_noaslr.py`,
 `median_chall4.py`, `brute.py`.
 
-### Manipulation 3.2.1 — Analyse et exploit sans ASLR
+### Manipulation 3.2.1 - Analyse et exploit sans ASLR
 
 **Protections.**
 
@@ -342,7 +342,7 @@ avec le même chemin absolu, sans passer par un shell (`set startup-with-shell o
 les variables `LINES`/`COLUMNS` qu'il ajoute normalement. Sinon, la pile serait décalée de
 quelques dizaines d'octets entre GDB et l'exécution normale.
 
-### Question 3.2.1 — Différence chall4 / buffer2
+### Question 3.2.1 - Différence chall4 / buffer2
 
 - **Taille du buffer** : `chall4` réserve 0x408 = 1032 octets pour son buffer, alors que
   `smallbuf` de `buffer2` est un petit buffer, trop petit pour contenir un shellcode
@@ -354,7 +354,7 @@ quelques dizaines d'octets entre GDB et l'exécution normale.
 - Le reste est identique : `strcpy(buffer, argv[1])` sans contrôle, pas de canary,
   pile exécutable, pas de PIE.
 
-### Question 3.2.2 — Modification du payload
+### Question 3.2.2 - Modification du payload
 
 Avec `buffer2`, la place disponible dans `smallbuf` ne permettait pas d'y mettre un sled
 utile avant le shellcode. Pour `chall4`, tout le payload tient dans le buffer : on
@@ -373,7 +373,7 @@ Payload (1040 octets, passé en `argv[1]`) :
 Aucun octet `\x00` dans le payload (vérifié par le script) : `strcpy` s'arrêterait au
 premier zéro.
 
-### Manipulation 3.2.2 — Adresse médiane
+### Manipulation 3.2.2 - Adresse médiane
 
 Le script `median_chall4.py` lance `chall4` 1000 fois sous GDB **avec l'ASLR actif**
 (`set disable-randomization off`), avec un argument de même longueur que le payload final
@@ -399,7 +399,7 @@ Le script `median_chall4.py` lance `chall4` 1000 fois sous GDB **avec l'ASLR act
     0xffefb0a8 ############# 66
     0xfff7aea4 ########## 53
 
-### Question 3.2.3 — Valeur médiane
+### Question 3.2.3 - Valeur médiane
 
 | N échantillons | Min | Max | Étendue | Médiane |
 |---|---|---|---|---|
@@ -419,7 +419,7 @@ uniforme, la médiane n'est pas plus probable qu'une autre adresse de la plage. 
 intérêt est qu'elle se trouve loin des bords et qu'elle n'est pas influencée par une valeur
 extrême. C'est donc une bonne cible fixe pour le brute force.
 
-### Question 3.2.4 — Script
+### Question 3.2.4 - Script
 
 Fichiers : `common.py` (fonction `probe`) et `median_chall4.py` (annexe B).
 
@@ -447,7 +447,7 @@ Fichiers : `common.py` (fonction `probe`) et `median_chall4.py` (annexe B).
 | 12–15 | histogramme en 16 tranches |
 | 16 | sauvegarde des échantillons dans `samples_argv.txt` |
 
-### Manipulation 3.2.3 — Brute force avec payload dans argv
+### Manipulation 3.2.3 - Brute force avec payload dans argv
 
 Le script `brute.py` (mode `argv`) relance `chall4` en boucle, **avec l'ASLR actif**, en
 passant toujours le même payload (celui de Q3.2.2). L'adresse de retour est fixe : la
@@ -467,7 +467,7 @@ recommence.
     [argv] SHELL after 3086 tries, 358.3 s
     uid=1002(slb) gid=1002(slb) groups=1002(slb),4(adm),24(cdrom),27(sudo),...
 
-### Question 3.2.5 — Résultat
+### Question 3.2.5 - Résultat
 
 - Succès : **oui**, shell obtenu avec l'ASLR actif.
 - Nombre d'essais : **3086**.
@@ -480,7 +480,7 @@ chance : la probabilité de réussir en 3086 essais ou moins vaut
 1 − (1 − 1/8600)^3086 ≈ 30 %. Une nouvelle tentative pourrait prendre plusieurs fois plus
 de temps.
 
-### Question 3.2.6 — Optimisation du payload
+### Question 3.2.6 - Optimisation du payload
 
 Optimisations :
 - **NOP sled le plus long possible** : le sled occupe 976 des 1040 octets du payload. Il ne
@@ -501,7 +501,7 @@ Réduction de l'espace à bruteforcer :
   réduction d'environ ×170 par rapport à 524 288 (avec la part de chance discutée en
   3.2.5). L'ordre de grandeur de la réduction est donc de **10^2**.
 
-### Manipulation 3.2.4 — Payload dans une variable d'environnement
+### Manipulation 3.2.4 - Payload dans une variable d'environnement
 
 Astuce du tutoriel : les variables d'environnement sont copiées en haut de la pile du
 processus, dans la même zone que celle qui est randomisée, et une seule variable peut
@@ -535,7 +535,7 @@ Le brute force vise le milieu du sled : `0xffbbdbe4 + 4 ("EGG=") + 130028/2 = 0x
     [env] SHELL after 88 tries, 10.5 s
     uid=1002(slb) gid=1002(slb) groups=1002(slb),4(adm),24(cdrom),27(sudo),...
 
-### Question 3.2.7 — Résultat
+### Question 3.2.7 - Résultat
 
 - Succès : **oui**, shell obtenu avec l'ASLR actif.
 - Nombre d'essais : **88**.
@@ -545,7 +545,7 @@ Théoriquement, le sled couvre 130 000 octets sur une plage de 8 MiB, soit une p
 d'environ 1/65 par essai (≈ 65 essais en moyenne). 88 essais est cohérent (on a environ
 74 % de chances de réussir en 88 essais ou moins).
 
-### Question 3.2.8 — Optimisation et réduction
+### Question 3.2.8 - Optimisation et réduction
 
 Optimisation : le payload est séparé en deux. Le NOP sled et le shellcode ne sont plus
 limités par la taille du buffer (1036 octets) mais par la taille maximale d'une variable
@@ -566,7 +566,7 @@ On pourrait encore aller plus loin avec plusieurs variables (EGG1, EGG2, ...) ju
 limite totale d'environ 2 Mo pour les arguments et l'environnement : le sled couvrirait
 alors environ un quart de la plage, et l'attaque réussirait en quelques essais.
 
-### Question 3.2.9 — Conclusion sur l'ASLR 32 bits
+### Question 3.2.9 - Conclusion sur l'ASLR 32 bits
 
 Nos mesures montrent que l'ASLR en 32 bits n'offre qu'une entropie faible : environ 2^19
 positions pour le buffer et seulement 2^11 pour les variables d'environnement, sur une
@@ -592,66 +592,70 @@ chall3) que par brute force.
 
 ## 3.3 chall5 (32 bits)
 
-Fichier `flag` créé : `[contenu]`
+Fichier `flag` créé : `MERCI`
 
-### Manipulation 3.3.1 — checksec
-![Fig. 3.9 — checksec chall5](img/3_3_checksec.png)
+### Manipulation 3.3.1 - checksec
 
-### Question 3.3.1 — Protections actives
+![Fig. 3.9 - checksec chall5](img/3_3_1.png)
 
-```bash
-./checksec.sh --file chall5
-RELRO           STACK CANARY      NX            PIE             RPATH      RUNPATH      FILE
-Partial RELRO   Canary found      NX enabled    No PIE          No RPATH   No RUNPATH   chall5
-
-pwn checksec ./chall5
-[*] '/home/slb/slb_share/lab2/defenses/chall5'
-    Arch:       i386-32-little
-    RELRO:      Partial RELRO
-    Stack:      Canary found
-    NX:         NX enabled
-    PIE:        No PIE (0x8048000)
-    Stripped:   No
-```
+### Question 3.3.1 - Protections actives
 
 Le canary est actif.
 
-### Question 3.3.2 — Stack frame de `secure_login`
+### Question 3.3.2 - Stack frame de `secure_login`
+
 | Adresse | Contenu | Taille | Remarque |
-|---|---|---|---|
-| `ebp+0x8` | `[arg1]` | 4 | `[...]` |
-| `ebp+0x4` | saved EIP | 4 | `[...]` |
-| `ebp` | saved EBP | 4 | `[...]` |
-| `ebp-0x[...]` | `[saved EBX ?]` | 4 | `[...]` |
-| `ebp-0x[...]` | canary | 4 | `[...]` |
-| `ebp-0x[...]` | `[buffer ...]` | `[...]` | `[...]` |
-| `ebp-0x[...]` | `[...]` | `[...]` | `[...]` |
+   |---|---|---|---|
+   | `ebp+0x8` | - | - | aucun argument (`secure_login(void)`) |
+   | `ebp+0x4` (`0xffffd30c`) | saved EIP | 4 | `0x08048a76` - retour dans `main` |
+   | `ebp` (`0xffffd308`) | saved EBP | 4 | EBP de `main` |
+   | `ebp-0x4` (`0xffffd304`) | saved EDI | 4 | poussé par `push edi` (pas EBX) |
+   | `ebp-0x8` (`0xffffd300`) | padding | 4 | inutilisé |
+   | `ebp-0xc` (`0xffffd2fc`) | canary | 4 | `gs:0x14`, vérifié avant `ret` |
+   | `ebp-0x10` (`0xffffd2f8`) | `local_14` | 4 | `0xdeadbeef` est `myCanary` (`0x804b050`) |
+   | `ebp-0x204` (`0xffffd104`) | `buff2[500]` | 500 | username, 1re saisie (`secure_read`) |
+   | `ebp-0x3fc` (`0xffffcf0c`) | `buff1[504]` | 504 | password, 2e saisie ; passée à `check_authentication` |
+   | `ebp-0x408` (`0xffffcf00`) | padding bas | 12 | `esp` après prologue |
 
-### Question 3.3.3 — Cible, effet, vulnérabilité
-- On écrase : `[...]`
-- Effet : `[...]`
-- Vulnérabilité : `[...]`
+### Question 3.3.3 - Cible, effet, vulnérabilité
 
-### Manipulation 3.3.2 — Stack smashing naïf
-![Fig. 3.10 — *** stack smashing detected ***](img/3_3_smash.png)
+- On écrase : saved EIP de `secure_login`, situé à ebp+0x4.
+- Effet : au `ret` de `secure_login`, on ne revient pas dans `main` mais on saute dans `win`, qui affiche « ADMIN ACCESS GRANTED ! » puis
+  le contenu du fichier `flag`.
+- Vulnérabilité : un buffer overflow via `secure_copy`, qui recopie la saisie jusqu'au `'\n'` sans limite de taille dans `buff1` (504B) / `buff2` (500B).
 
-### Question 3.3.4 — Payload
+### Manipulation 3.3.2 - Stack smashing naïf
+
+![Fig. 3.10 - *** stack smashing detected ***](img/3_3_2.png)
+
+![alt text](image.png)
+
+### Question 3.3.4 - Payload
+
+```python
+win = exe.symbols["win"]
+payload = b"A" * 1024 + p32(win)
+io.sendlineafter(b"Alice : ", payload)
+```
+
 | # | Octets | Taille | Rôle |
 |---|---|---|---|
-| 1 | `[...]` | `[...]` | `[...]` |
-| 2 | `p32(win)` | 4 | `[...]` |
+| 1 | `A` | 1024 | Charge d'écrasement |
+| 2 | `p32(win)` | 4 | Charge malveillante pour remplacer `saved EIP` |
+| 3 | `\n` | 1 | Pour stopper la copie dans `secure_copy` |
 
-Objectif : `[...]`
+Objectif : L'objectif est d'écraser `saved EIP` par l'adresse de la fonction `win` afin de contourner `secure_login`.
 
-### Question 3.3.5 — Autre valeur nécessaire, vulnérabilité(s) de fuite
-- Valeur : `[...]`
-- Vulnérabilité(s) : `[...]`
+### Question 3.3.5 - Autre valeur nécessaire, vulnérabilité
 
-### Manipulation 3.3.3 — Fuite puis réutilisation sur une 2e exécution
-![Fig. 3.11 — Exécution 1 : fuite](img/3_3_leak_run1.png)
-![Fig. 3.12 — Exécution 2 : tentative](img/3_3_run2.png)
+- Valeur : Le canary
+- Vulnérabilité(s) : Le programme le fuite lui-même via `printf("Password for user %s : ", username)`. C'est la faille de fuite d'information (over-read) : `secure_copy` ne termine pas `username` par `\0`, donc `%s` continue de lire la pile.
 
-### Question 3.3.6 — Payloads
+### Manipulation 3.3.3 - Fuite puis réutilisation sur une 2e exécution
+![Fig. 3.11 - Exécution 1 : fuite](img/3_3_leak_run1.png)
+![Fig. 3.12 - Exécution 2 : tentative](img/3_3_run2.png)
+
+### Question 3.3.6 - Payloads
 **Payload fuite (exécution 1)**
 
 | # | Octets | Taille | Rôle |
@@ -664,50 +668,50 @@ Objectif : `[...]`
 |---|---|---|---|
 | 1 | `[...]` | `[...]` | `[...]` |
 
-### Question 3.3.7 — `win` exécutée ? Pourquoi ?
+### Question 3.3.7 - `win` exécutée ? Pourquoi ?
 `[...]`
 
-### Manipulation 3.3.4 — Exploitation dans un seul processus
-![Fig. 3.13 — Arrivée dans win](img/3_3_win.png)
+### Manipulation 3.3.4 - Exploitation dans un seul processus
+![Fig. 3.13 - Arrivée dans win](img/3_3_win.png)
 
-### Question 3.3.8 — Modifications des payloads
+### Question 3.3.8 - Modifications des payloads
 | Modification | Objectif | Effet sur l'exploit |
 |---|---|---|
 | `[...]` | `[...]` | `[...]` |
 
-### Question 3.3.9 — Script(s)
+### Question 3.3.9 - Script(s)
 Fichier(s) : `exploit_chall5.py` (annexe C)
 
 | Lignes | Rôle |
 |---|---|
 | `[...]` | `[...]` |
 
-### Question 3.3.10 — Flag affiché ? Sinon pourquoi ?
+### Question 3.3.10 - Flag affiché ? Sinon pourquoi ?
 `[...]`
 
-### Manipulation 3.3.5 — Affichage du flag
-![Fig. 3.14 — Flag affiché](img/3_3_flag.png)
+### Manipulation 3.3.5 - Affichage du flag
+![Fig. 3.14 - Flag affiché](img/3_3_flag.png)
 
-### Question 3.3.11 — Modifications finales
+### Question 3.3.11 - Modifications finales
 | Payload | Modification | Objectif | Effet |
 |---|---|---|---|
 | `[...]` | `[...]` | `[...]` | `[...]` |
 
 ---
 
-# Annexes — sources
+# Annexes - sources
 
-## Annexe A — `exploit_chall3.py`
+## Annexe A - `exploit_chall3.py`
 ```python
 # [coller le script, lignes numérotées dans le rendu final]
 ```
 
-## Annexe B — `median_chall4.py`, `brute_argv.py`, `brute_env.py`
+## Annexe B - `median_chall4.py`, `brute_argv.py`, `brute_env.py`
 ```python
 # [...]
 ```
 
-## Annexe C — `exploit_chall5_leak.py`, `exploit_chall5.py`
+## Annexe C - `exploit_chall5_leak.py`, `exploit_chall5.py`
 ```python
 # [...]
 ```

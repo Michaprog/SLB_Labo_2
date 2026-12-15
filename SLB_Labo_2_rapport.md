@@ -481,17 +481,17 @@ Le canary est actif.
 ### Question 3.3.2 - Stack frame de `secure_login`
 
 | Adresse | Contenu | Taille | Remarque |
-   | --- | --- | --- | --- |
-   | `ebp+0x8` | - | - | aucun argument (`secure_login(void)`) |
-   | `ebp+0x4` (`0xffffd30c`) | saved EIP | 4 | `0x08048a76` - retour dans `main` |
-   | `ebp` (`0xffffd308`) | saved EBP | 4 | EBP de `main` |
-   | `ebp-0x4` (`0xffffd304`) | saved EDI | 4 | poussé par `push edi` (pas EBX) |
-   | `ebp-0x8` (`0xffffd300`) | padding | 4 | inutilisé |
-   | `ebp-0xc` (`0xffffd2fc`) | canary | 4 | `gs:0x14`, vérifié avant `ret` |
-   | `ebp-0x10` (`0xffffd2f8`) | `local_14` | 4 | `0xdeadbeef` est `myCanary` (`0x804b050`) |
-   | `ebp-0x204` (`0xffffd104`) | `buff2[500]` | 500 | username, 1re saisie (`secure_read`) |
-   | `ebp-0x3fc` (`0xffffcf0c`) | `buff1[504]` | 504 | password, 2e saisie ; passée à `check_authentication` |
-   | `ebp-0x408` (`0xffffcf00`) | padding bas | 12 | `esp` après prologue |
+| :--------------- | :--------- | :--- | :------------------------- |
+| `ebp+0x8` | - | - | aucun argument (`secure_login(void)`) |
+| `ebp+0x4` (`0xffffd30c`) | saved EIP | 4 | `0x08048a76` - retour dans `main` |
+| `ebp` (`0xffffd308`) | saved EBP | 4 | EBP de `main` |
+| `ebp-0x4` (`0xffffd304`) | saved EDI | 4 | poussé par `push edi` (pas EBX) |
+| `ebp-0x8` (`0xffffd300`) | padding | 4 | inutilisé |
+| `ebp-0xc` (`0xffffd2fc`) | canary | 4 | `gs:0x14`, vérifié avant `ret` |
+| `ebp-0x10` (`0xffffd2f8`) | `local_14` | 4 | `0xdeadbeef` est `myCanary` (`0x804b050`) |
+| `ebp-0x204` (`0xffffd104`) | `buff2[500]` | 500 | username, 1re saisie (`secure_read`) |
+| `ebp-0x3fc` (`0xffffcf0c`) | `buff1[504]` | 504 | password, 2e saisie ; passée à `check_authentication` |
+| `ebp-0x408` (`0xffffcf00`) | padding bas | 12 | `esp` après prologue |
 
 ### Question 3.3.3 - Cible, effet, vulnérabilité
 
@@ -515,7 +515,7 @@ io.sendlineafter(b"Alice : ", payload)
 ```
 
 | # | Octets | Taille | Rôle |
-| --- | --- | --- | --- |
+| :- | :------- | :--- | :------------------------------- |
 | 1 | `A` | 1024 | Charge d'écrasement |
 | 2 | `p32(win)` | 4 | Charge malveillante pour remplacer `saved EIP` |
 | 3 | `\n` | 1 | Pour stopper la copie dans `secure_copy` |
@@ -571,20 +571,20 @@ Exécution avec pwndbg et utilisation de `tentative.in` en entrée.
 
 ### Question 3.3.6 - Payloads
 
-**Payload fuite (exécution 1)**
+**Payload fuite (exécution 1) :**
 
 | # | Octets | Taille | Rôle |
-|---|---|---|---|
-| 1 | `b'A' * 505` | 505 | remplit username (500) + local_14 (4) + écrase l'octet bas du canary (1) pour que `%s` fuit les 3 octets suivants |
+| :- | :---------- | :---- | :---------------------------------- |
+| 1 | `b'A' * 505` | 505 | remplit `username` (500) + `local_14` (4) + écrase l'octet bas du canary (1) pour que `%s` fuit les 3 octets suivants |
 
-**Payload exploitation (exécution 2)**
+**Payload exploitation (exécution 2) :**
 
 | # | Octets | Taille | Rôle |
-| --- | --- | --- | --- |
-| 1 | `b'A' * 1008` | 1008 | remplit password (504) + username (500) + local_14 (4) ; amène juste avant le canary (ebp-0xc) |
-| 2 | `p32(canary)` | 4 | réinjecte le canary fuité (offset 1008 depuis username) ; ex. p32(0x400b8300) |
-| 3 | `b'B' * 12` | 12 | padding 4 (ebp-0x8) + saved EDI 4 (ebp-0x4) + saved EBP 4 (ebp) |
-| 4 | `p32(win)` | 4 | écrase le saved EIP (ebp+0x4, offset 1024) avec l'adresse de la fonction win |
+| :- | :---------- | :---- | :---------------------------------- |
+| 1 | `b'A' * 1008` | 1008 | remplit `password` (504) + `username` (500) + `local_14` (4) ; amène juste avant le canary (`ebp-0xc`) |
+| 2 | `p32(canary)` | 4 | réinjecte le canary fuité (offset 1008 depuis `username`) ; ex. `p32(0x400b8300)` |
+| 3 | `b'B' * 12` | 12 | padding 4 (`ebp-0x8`) + saved EDI 4 (`ebp-0x4`) + saved EBP 4 (`ebp`) |
+| 4 | `p32(win)` | 4 | écrase le saved EIP (`ebp+0x4`, offset 1024) avec l'adresse de la fonction `win` |
 
 ### Question 3.3.7 - `win` exécutée ? Pourquoi ?
 
@@ -628,10 +628,10 @@ Non. Car dans la fonction `win` il y a une autre vérification de canary persona
 
 ### Question 3.3.11 - Modifications finales
 
-| # |  Modification | Objectif | Effet |
-|---|---|---|---|
-| 1 | `payload  = b'A' * 1004` | déplacer l'offset initial au début de local_14 | permet de restaurer local_14 qui est myCanary |
-| 2 | `payload += p32(0xdeadbeef)` | restaurer myCanary avec la valeur en dure | la vérification dans `win` passe et le flag s'affiche |
+| # | Modification | Objectif | Effet |
+| :- | :------------------- | :------------------- | :------------------- |
+| 1 | `payload = b'A' * 1004` | déplacer l'offset initial au début de `local_14` | permet de restaurer `local_14` qui est `myCanary` |
+| 2 | `payload += p32(0xdeadbeef)` | restaurer `myCanary` avec la valeur en dur | la vérification dans `win` passe et le flag s'affiche |
 
 Fichier : `exploit_chall5.py`
 

@@ -6,7 +6,7 @@ author:
   - "Khelfi Amine"
   - "Ledda Anthony"
   - "Mikhail Shashkov"
-date: "15.12.2026"
+date: "20.12.2026"
 highlight-style: pygments
 output: pdf_document
 geometry: margin=1.5cm
